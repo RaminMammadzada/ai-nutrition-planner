@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Nutrition Confirmation Sheet</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    .card { border: 1px solid #ddd; padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+    .confidence { font-size: 12px; color: #555; }
+    details { margin-top: 10px; }
+  </style>
+</head>
+<body>
+<h1>Meal Confirmation Sheet</h1>
+<div class="card">
+  <h3>Detected Items</h3>
+  <ul id="detected-items"></ul>
+  <button onclick="alert('Corrections saved locally in this demo')">Correct portions</button>
+  <button onclick="alert('Meal confirmed in demo UI')">Save meal</button>
+</div>
+<div class="card">
+  <h3>Evidence Drawer</h3>
+  <details open>
+    <summary>Sources and Assumptions</summary>
+    <ul id="evidence"></ul>
+  </details>
+</div>
+<script>
+  const detected = [
+    {name: 'Chicken breast, cooked', grams: 120, confidence: '82%'},
+    {name: 'White rice, cooked', grams: 158, confidence: '65%'},
+    {name: 'Avocado, raw', grams: 70, confidence: '78%'}
+  ];
+  const evidence = [
+    'USDA_FDC: chicken breast cooked',
+    'USDA_FDC: white rice cooked',
+    'Assumption: rice measured as cooked weight'
+  ];
+  document.getElementById('detected-items').innerHTML = detected
+          .map(x => `<li>${x.name} — ${x.grams}g <span class="confidence">confidence ${x.confidence}</span></li>`).join('');
+  document.getElementById('evidence').innerHTML = evidence.map(x => `<li>${x}</li>`).join('');
+</script>
+</body>
+</html>
